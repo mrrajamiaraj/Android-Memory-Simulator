@@ -1,4 +1,6 @@
-# PageFlow — Android Memory Management Simulator
+# PageFlow: page replacement simulator for Android
+
+[![CI](https://github.com/mrrajamiaraj/Android-Memory-Simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/mrrajamiaraj/Android-Memory-Simulator/actions/workflows/ci.yml)
 
 An interactive Android application that simulates virtual memory paging and page replacement algorithms. Built as a project for **CSE323 Operating Systems**.
 
@@ -33,7 +35,7 @@ PageFlow lets you enter a page-reference string, choose a frame count, and watch
 
 - **Language**: Kotlin
 - **UI**: Jetpack Compose (Material 3)
-- **Architecture**: MVVM — simulation core is a pure Kotlin module with no Android dependencies, fully unit-testable
+- **Architecture**: the simulation core (`core/`) is plain Kotlin with no Android imports, so it runs in ordinary unit tests; the Compose screens only display its results
 - **Build system**: Gradle (Kotlin DSL)
 
 ### Project Structure
@@ -45,8 +47,8 @@ app/src/main/java/com/example/pageflow/
 ├── ui/
 │   ├── input/           # Input screen (reference string, frame count, algorithm picker)
 │   ├── simulation/       # Step-by-step simulation screen
-│   ├── compare/          # Multi-algorithm comparison screen
-│   └── anomaly/          # Belady's Anomaly chart screen
+│   ├── compare/          # Comparison table and Belady's Anomaly chart
+│   └── theme/            # Colours and type
 └── MainActivity.kt
 ```
 
@@ -89,9 +91,11 @@ app/src/main/java/com/example/pageflow/
 ### Automated tests
 Run the full unit test suite from Android Studio's terminal:
 ```
-./gradlew test
+./gradlew testDebugUnitTest
 ```
-This runs all algorithm unit tests (FIFO, LRU, Optimal, LFU), each validated against known reference strings with hand-traced expected results, plus cross-algorithm regression tests confirming Optimal always produces the fewest or equal faults compared to FIFO/LRU.
+This runs all algorithm unit tests (FIFO, LRU, Optimal, LFU), each validated against known reference strings with hand-traced expected results, plus rules checked on 200 random reference strings: Optimal never has more faults than any other algorithm, extra frames never hurt LRU or Optimal, and each step loads, keeps and evicts pages correctly.
+
+CI runs the tests and builds the app on every pull request. Each run keeps a debug APK under **Artifacts** that you can install without Android Studio.
 
 ### Manual testing checklist
 
@@ -145,5 +149,6 @@ With 3 frames:
 
 Built for **CSE323.9 Operating Systems** as a project demonstrating virtual memory management concepts, specifically page replacement algorithms and their real-world tradeoffs (Optimal is provably best but unrealizable; Clock/LRU approximations are what real operating systems actually use).
 
-## Contributors
-- Team members as listed in the original project proposal
+## Author
+
+Maintained by [Md. Raja Mia Raj](https://github.com/mrrajamiaraj).
